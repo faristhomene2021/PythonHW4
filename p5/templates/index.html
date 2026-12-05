@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Comment Board</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="header-content">
+                <p class="eyebrow">COMMUNITY</p>
+                <h1>Hello {{ author }} !</h1>
+                <p>Share a thought and join the conversation.</p>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <section class="panel">
+                <h2>Leave a comment</h2>
+                <form method="post" class="form-grid">
+                    <label for="author">Your name</label>
+                    <input type="text" id="author" name="author" value="{{ author }}">
+                    <label for="comment">Comment</label>
+                    <textarea id="comment" name="comment" rows="4" placeholder="Add hashtags like #NBA or #Heat"></textarea>
+                    <label for="hashtags">Hashtags</label>
+                    <input type="text" id="hashtags" name="hashtags" placeholder="#NBA #Heat">
+                    <input class="button" type="submit" value="Post comment">
+                </form>
+            </section>
+
+            <section class="panel">
+                <h2>Find comments</h2>
+                <form action="{{ url_for('search_comments') }}" method="get" class="search-form">
+                    <div>
+                        <label for="search_author">Author <span>(optional)</span></label>
+                        <input type="text" id="search_author" name="author">
+                    </div>
+                    <div>
+                        <label for="terms">Words or hashtags</label>
+                        <input type="text" id="terms" name="terms" placeholder="#NBA #Heat">
+                    </div>
+                    <input class="button button-secondary" type="submit" value="Search">
+                </form>
+            </section>
+
+            <section class="panel">
+                <h2>Recent comments <span class="count">{{ comments|length }}</span></h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Author</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Comment</th>
+                                <th>Hashtags</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for comment in comments %}
+                            <tr>
+                                <td>{{ comment["author"] }}</td>
+                                <td>{{ comment["date"] }}</td>
+                                <td>{{ comment["time"] }}</td>
+                                <td>{{ comment["comment"] }}</td>
+                                <td>{{ comment["hashtags"] }}</td>
+                            </tr>
+                            {% else %}
+                            <tr><td class="empty-state" colspan="5">No comments yet. Be the first to post.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer>Fenthon Aristhomene</footer>
+        </main>
+    </body>
+</html>

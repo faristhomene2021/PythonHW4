@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Search Comments</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="header-content">
+                <p class="eyebrow">COMMUNITY</p>
+                <h1>Search Results for "{{ search_description }}"</h1>
+                <p>Find a conversation by author, words, or hashtags.</p>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <section class="panel">
+                <h2>Search filters</h2>
+                <form action="{{ url_for('search_comments') }}" method="get" class="search-form">
+                    <div>
+                        <label for="author">Author <span>(optional)</span></label>
+                        <input type="text" id="author" name="author" value="{{ author_search }}">
+                    </div>
+                    <div>
+                        <label for="terms">Words or hashtags</label>
+                        <input type="text" id="terms" name="terms" value="{{ terms_search }}" placeholder="#NBA #Heat">
+                    </div>
+                    <input class="button button-secondary" type="submit" value="Search">
+                </form>
+            </section>
+
+            <section class="panel">
+                <h2>Results <span class="count">{{ comments|length }}</span></h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Author</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Comment</th>
+                                <th>Hashtags</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for comment in comments %}
+                            <tr>
+                                <td>{{ comment["author"] }}</td>
+                                <td>{{ comment["date"] }}</td>
+                                <td>{{ comment["time"] }}</td>
+                                <td>{{ comment["comment"] }}</td>
+                                <td>{{ comment["hashtags"] }}</td>
+                            </tr>
+                            {% else %}
+                            <tr><td class="empty-state" colspan="5">No matching comments found.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <p class="back-link"><a href="{{ url_for('show_comments') }}">&larr; Back to the main page</a></p>
+            <footer>Fenthon Aristhomene</footer>
+        </main>
+    </body>
+</html>
